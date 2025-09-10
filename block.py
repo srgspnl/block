@@ -63,7 +63,7 @@ if st.button('Adicionar Transação'):
         )
         st.session_state.blockchain.add_block(new_block)
         st.success('Transação adicionada com sucesso! 🎉')
-        st.experimental_rerun()  # Recarrega a página para mostrar a cadeia atualizada
+        st.rerun()  # Recarrega a página para mostrar a cadeia atualizada
     else:
         st.warning('Por favor, insira os dados da transação.')
 
@@ -84,4 +84,5 @@ for block in st.session_state.blockchain.chain:
 if st.session_state.blockchain.is_valid():
     st.sidebar.success('✅ A blockchain é válida.')
 else:
+
     st.sidebar.error('⚠️ A blockchain não é válida!')
